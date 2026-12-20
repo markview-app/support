@@ -1,220 +1,110 @@
 # How to Split Slides in Presentation Mode
 
-This guide explains how to structure your Markdown documents for optimal presentation in **MarkView's Presentation Mode**.
+MarkView turns a Markdown file into slides by cutting it at `---` lines or at headings. This guide shows how it
+decides where to cut, and how to add speaker notes.
 
-## Overview
+## How MarkView picks where to cut
 
-MarkView's Presentation Mode can automatically detect how to split your Markdown content into slides using three different strategies:
+MarkView checks your document in this order and uses the first rule that matches:
 
-1. **Horizontal Rule Delimiter (`---`)** - Most common and recommended
-2. **H1 Headings (`#`)** - Good for chapter-based presentations
-3. **H2 Headings (`##`)** - Good for section-based presentations
-4. **Auto (Single Slide)** - Fallback when no delimiters are found
+| Order | Your document has           | Slides are cut at |
+| ----- | --------------------------- | ----------------- |
+| 1     | At least one `---` line     | each `---` line   |
+| 2     | Three or more `#` headings  | each `#` heading  |
+| 3     | Three or more `##` headings | each `##` heading |
+| 4     | None of the above           | nowhere: 1 slide  |
 
-## Method 1: Horizontal Rule Delimiter (Recommended)
+> **One `---` is enough.** A single `---` anywhere in the document switches MarkView to rule 1, even if you only meant
+> it as a divider line in a document split by headings. Remove it, or add `---` between every slide.
 
-The most flexible and widely-used method is to use horizontal rules (`---`) to separate slides.
+Lines inside code blocks never count: a `---` or a `#` in a fenced code block does not start a slide. Front matter at
+the top of the file does not count either.
 
-### Example
+## Slide limit
 
-```markdown
-# Welcome to My Presentation
+MarkView Basic presents decks of up to 10 slides; MarkView PRO has no limit. The count follows the rules above, so a
+document split by headings has one slide per heading. To fit a longer document into 10 slides, add `---` only where a
+new slide should start: rule 1 then takes over, and headings no longer start slides on their own.
 
-This is the first slide with an introduction.
-
----
-
-## Slide 2: Key Points
-
-- Point 1
-- Point 2
-- Point 3
-
----
-
-## Thank You
-
-Questions?
-```
-
-### Benefits
-
-- ✅ Most explicit and clear
-- ✅ Works with any heading level
-- ✅ Easy to add/remove slides
-- ✅ Compatible with most Markdown editors
-
-### Tips
-
-- Use exactly three dashes: `---`
-- Add blank lines before and after the delimiter
-- Each section between `---` becomes one slide
-
-## Method 2: H1 Headings
-
-If your document has multiple top-level headings (at least 3), MarkView will automatically split at each `#` heading.
-
-### Example
+## Split with `---` (recommended)
 
 ```markdown
-# Introduction
+# Quarterly Review
 
-Welcome to the presentation!
+Payments team, December
 
-# Problem Statement
+---
 
-What are we trying to solve?
+## What shipped
 
-# Solution
+- Faster checkout
+- Refunds in one click
 
-Here's our approach...
+---
 
-# Conclusion
-
-Summary and next steps
+## Questions?
 ```
 
-### When to Use
+The line must contain exactly `---` and nothing else: `***`, `___`, `----` or `---` followed by spaces do not split.
+Leave a blank line above it: otherwise the normal document view shows the line before it as a heading.
 
-- ✅ Chapter-based presentations
-- ✅ High-level overview documents
-- ✅ Already structured with H1 headings
+## Split by headings
 
-### Limitations
-
-- ⚠️ Requires at least 3 H1 headings
-- ⚠️ Less flexible than `---`
-
-## Method 3: H2 Headings
-
-If you have multiple `##` headings (at least 3) but fewer than 3 `#` headings, MarkView will split at each H2.
-
-### Example
+With no `---` in the document, three or more `#` headings each start a slide. With fewer than three `#` headings but
+three or more `##` headings, each `##` starts a slide, and anything before the first `##` (usually the `#` title)
+becomes the first slide.
 
 ```markdown
-# My Presentation
+# Quarterly Review
 
-## Section 1
+## What shipped
 
-Content for section 1
+## What slipped
 
-## Section 2
-
-Content for section 2
-
-## Section 3
-
-Content for section 3
-
-## Section 4
-
-Content for section 4
+## Next quarter
 ```
 
-### When to Use
+This document gives four slides: the title, then one slide per `##` section.
 
-- ✅ Section-based presentations
-- ✅ Documents with one main title
-- ✅ Subsection-focused content
+## Speaker notes and hidden comments
 
-### Limitations
-
-- ⚠️ Requires at least 3 H2 headings
-- ⚠️ H1 headings must be fewer than 3
-
-## Common Issues and Solutions
-
-### Issue: "No slide delimiters found"
-
-- **Cause:** Document doesn't have enough headings or `---` delimiters.
-
-- **Solution:** Add `---` between slides or increase the number of H1/H2 headings.
-
-### Issue: "Large code blocks may not fit"
-
-- **Cause:** Code blocks with more than 20 lines.
-
-- **Solution 1:** Split into multiple slides
-
-- **Solution 2:** Extract key snippets only
-
-### Issue: "Document is very long"
-
-- **Cause:** Document has more than 500 lines.
-
-- **Solution:** Break into multiple presentations
-  - Create separate files for each chapter/section
-  - Link between presentations
-  - Focus on key points only
-
-## Quick Reference
-
-| Strategy | Trigger | Example |
-|----------|---------|---------|
-| **Delimiter** | `---` present | `content\n---\ncontent` |
-| **H1 Split** | ≥3 H1 headings | `# One\n# Two\n# Three` |
-| **H2 Split** | ≥3 H2 headings | `## A\n## B\n## C` |
-| **Auto** | None of above | Single slide |
-
-## Template for New Presentations
+Write notes for yourself in a `notes:` comment. They never appear on the slide; press `N` to show them in the notes
+panel.
 
 ```markdown
-# [Presentation Title]
+## What shipped
 
-[Your name or subtitle]
+- Faster checkout
 
----
-
-## Agenda
-
-1. Topic 1
-2. Topic 2
-3. Topic 3
-
----
-
-## Topic 1
-
-[Content]
-
----
-
-## Topic 2
-
-[Content]
-
----
-
-## Topic 3
-
-[Content]
-
----
-
-## Summary
-
-- Key takeaway 1
-- Key takeaway 2
-- Key takeaway 3
-
----
-
-## Thank You
-
-Questions?
-
-[Contact information]
+<!-- notes: Mention the 30% drop in abandoned carts. -->
 ```
 
-## Keyboard Shortcuts
+A slide can have several notes comments; each one shows as its own paragraph. Any other HTML comment (`<!-- … -->`) is
+hidden and does not change how the slide is laid out.
 
-Once in Presentation Mode:
+## Warnings before the presentation starts
 
-- `→` / `Space` / `PageDown` - Next slide
-- `←` / `Backspace` / `PageUp` - Previous slide
-- `Home` / `End` - First/Last slide
-- `1-9` - Jump to slide number
-- `F` / `F11` - Fullscreen
-- `P` - Auto-play toggle
-- `?` - Show help
-- `Esc` - Exit presentation
+| Warning                    | Why                                 | What to do                                      |
+| -------------------------- | ----------------------------------- | ----------------------------------------------- |
+| No slide delimiters found  | None of rules 1–3 matched           | Add `---` between slides, or use headings       |
+| Large code blocks          | A code block has more than 20 lines | Show a shorter excerpt, or split it over slides |
+| This document is very long | More than 500 lines                 | Split it into several presentations             |
+
+The warnings are advice: **Continue Anyway** starts the presentation as it is.
+
+## Keyboard shortcuts
+
+| Key                         | Action                  |
+| --------------------------- | ----------------------- |
+| `→`, `Space`, `Page Down`   | Next slide              |
+| `←`, `Backspace`, `Page Up` | Previous slide          |
+| `Home` / `End`              | First / last slide      |
+| `1` – `9`                   | Go to slide 1–9         |
+| `N`                         | Show or hide notes      |
+| `P`                         | Start or stop auto-play |
+| `F`, `F11`                  | Fullscreen              |
+| `?`                         | Show all shortcuts      |
+| `Esc`                       | Exit                    |
+
+On a touch screen, swipe to change slides. With a right-to-left interface language (Arabic, Hebrew, Persian, Urdu),
+the arrow keys and swipes follow the reading direction.
